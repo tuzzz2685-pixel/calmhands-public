@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CalmHands — Gentle On-Device Habit Awareness for macOS</title>
+  <meta name="description" content="A 100% on-device macOS menu bar app that gently reminds you to lower your hands when nail biting or skin picking starts. Zero network permissions, zero shame." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CalmHands</span>
+      </a>
+      <nav class="nav">
+        <a class="active" href="./"><span data-lang="en">Overview</span><span data-lang="zh-Hans">简介</span></a>
+        <a href="./privacy/"><span data-lang="en">Privacy</span><span data-lang="zh-Hans">隐私政策</span></a>
+        <a href="./support/"><span data-lang="en">Support</span><span data-lang="zh-Hans">技术支持</span></a>
+        <button class="lang-toggle" id="langBtn" type="button">中文</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="badge">
+          <span data-lang="en">macOS 14+ · 100% On-Device · Zero Network Permissions</span>
+          <span data-lang="zh-Hans">macOS 14+ · 100% 本地处理 · 零网络权限</span>
+        </span>
+
+        <div data-lang="en">
+          <h1>A gentle nudge to let your hands rest.</h1>
+          <p class="lead">
+            CalmHands is a quiet macOS menu bar companion for people who unconsciously bite their nails or pick at their fingers while working at a computer.
+            Built around Habit Reversal Training (HRT), it notices when your hand lingers near your mouth or your hands pick at each other, and softly glows along your screen edges — without stealing focus or sending a single byte off your Mac.
+          </p>
+        </div>
+
+        <div data-lang="zh-Hans">
+          <h1>在你没注意到时，轻轻提醒你放下手。</h1>
+          <p class="lead">
+            CalmHands 是一款安静的 macOS 菜单栏小工具，专为对着电脑工作时容易无意识咬指甲、抠手的人设计。
+            基于习惯逆转训练（HRT）理念，当手在嘴边停留或双手互抠时，屏幕四周会泛起柔和的呼吸光晕——不抢焦点、不打断输入，且没有任何网络权限，画面永不离开你的 Mac。
+          </p>
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" href="./privacy/">
+            <span data-lang="en">Read Privacy Policy</span>
+            <span data-lang="zh-Hans">查看隐私政策</span>
+          </a>
+          <a class="btn" href="./support/">
+            <span data-lang="en">Support &amp; FAQ</span>
+            <span data-lang="zh-Hans">支持与常见问题</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="card">
+          <div data-lang="en">
+            <h3>100% Local Vision</h3>
+            <p class="muted">Processed strictly in memory using Apple Vision. Never recorded, never saved, and sandboxed with zero network entitlements.</p>
+          </div>
+          <div data-lang="zh-Hans">
+            <h3>100% 纯本地视觉觉察</h3>
+            <p class="muted">使用 Apple Vision 在内存中实时分析，绝不录像、不存图，沙盒内未申请任何网络权限。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div data-lang="en">
+            <h3>Gentle, Non-Intrusive Glow</h3>
+            <p class="muted">A click-through breathing border glow appears after your chosen dwell delay and fades the moment you lower your hands.</p>
+          </div>
+          <div data-lang="zh-Hans">
+            <h3>柔和光晕，不打断工作</h3>
+            <p class="muted">鼠标穿透的全屏边缘呼吸光晕，手停留超过设定时长才亮起，放下手即刻自动消退。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div data-lang="en">
+            <h3>Zero-Shame HRT Insights</h3>
+            <p class="muted">No streaks to break or reset. See your gentle interceptions, 24-hour high-risk patterns, and optional trigger tags — exportable to CSV/JSON.</p>
+          </div>
+          <div data-lang="zh-Hans">
+            <h3>零羞耻 HRT 复盘</h3>
+            <p class="muted">不做“破戒清零”连胜统计，只记录每一次温柔拦截、24 小时高危时段与触发标签，支持导出 CSV / JSON。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout teal">
+        <div data-lang="en">
+          <p><strong>Not a medical device:</strong> CalmHands is a personal habit-awareness utility designed to support everyday self-care. It does not diagnose, treat, cure, or prevent any medical or psychological condition.</p>
+        </div>
+        <div data-lang="zh-Hans">
+          <p><strong>非医疗器械声明：</strong>CalmHands 是一款日常习惯觉察辅助工具，不提供任何医疗或心理诊断、治疗或预防功能。</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 CalmHands</span>
+      <span>
+        <a href="./privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="zh-Hans">隐私政策</span></a>
+        ·
+        <a href="./support/"><span data-lang="en">Support</span><span data-lang="zh-Hans">技术支持</span></a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("langBtn");
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        btn.textContent = lang === "zh-Hans" ? "English" : "中文";
+        try { localStorage.setItem("calmhands_lang", lang); } catch (_) {}
+      }
+      const saved = (() => { try { return localStorage.getItem("calmhands_lang"); } catch (_) { return null; } })();
+      const initial = saved || (navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh-Hans" : "en");
+      setLang(initial);
+      btn.addEventListener("click", () => {
+        setLang(document.documentElement.lang === "zh-Hans" ? "en" : "zh-Hans");
+      });
+    })();
+  </script>
+</body>
+</html>
